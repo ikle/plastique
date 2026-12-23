@@ -71,7 +71,7 @@ sub mcc_read_jed ($) {
 }
 
 #
-# Reads a single LAB configuration table
+# Reads a single LAB configuration table (LAB fuses)
 #
 sub mcc_read_conf ($$$$) {
 	my ($cols, $rows, $path, $lab) = @_;

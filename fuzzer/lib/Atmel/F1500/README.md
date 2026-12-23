@@ -1,0 +1,173 @@
+# Atmel ATF1500 family Mapping Helpers
+
+## Atmel::F1500::MCC — Macro Cell Configuration Mapping
+
+Device configuration helpers (fuse and fuse position readers):
+
+    mcc_read_jed ($path) → \%data
+    mcc_read_conf ($cols, $rows, $path, $lab) → $conf
+
+* `mcc_read_jed` — Reads MC configuration mapping. Returns a mapping from a
+  LAB name to a mapping from switch pair nunber to the configuration
+  bit-string in JEDEC file. At the moment, this function is used only by the
+  `mcc_read_conf`.
+
+* `mcc_read_conf` — Reads a single LAB configuration table (LAB fuses).
+
+Macro Cell Configuration table helpers:
+
+    mcc_alloc ($cols, $rows)
+    mcc_load  ($cols, $rows, $path)
+    mcc_save  ($table, $path)
+    
+    mcc_report ($table; $prefix, $suffix)
+    
+    mcc_update     ($table, $other)
+    mcc_update_add ($table, $other)
+    mcc_intersect  ($A, $B)
+
+This set of helper methods consists of thin wrappers around the corresponding
+CVS::Table methods. The `default` value is taken to be “-”, and the `name` is
+taken to be “MC Config”. In all other respects, they behave like the
+corresponding methods from the CVS::Table module.
+
+## Atmel::F1500::MCM — Macro Cell Position Mapping
+
+Device configuration helper (fuse position reader):
+
+    mcm_read_jed ($path) → \%data
+
+* `mcm_read_jed` — Reads MC position mapping. Returns a mapping from a LAB
+  name to a mapping from switch pair name to the address in JEDEC file.
+
+Macro Cell Position Mapping table helpers:
+
+    mcm_alloc ($cols, $rows)
+    mcm_load  ($cols, $rows, $path)
+    mcm_save  ($table, $path)
+    
+    mcm_report ($table; $prefix, $suffix)
+    
+    mcm_update ($table, $jed)
+
+This set of helper methods consists of thin wrappers around the corresponding
+CVS::Table methods. The `default` value is taken to be “-”. The `mcm_update`
+updates MC position mapping from data found in JED file. In all other
+respects, they behave like the corresponding methods from the CVS::Table
+module.
+
+## Atmel::F1500::OEC — Global Output Enable Configuration Mapping
+
+Device configuration helper (fuse reader):
+
+    oec_read_jed ($cols, $path) → \%data
+
+* `oec_read_jed` — Reads GOE configuration. Returns a mapping from GOE index
+  to the active GOE column number for the given output.
+
+Global Output Enable Mapping table helpers:
+
+    oec_alloc ($cols, $rows)
+    oec_load  ($cols, $rows, $path)
+    oec_save  ($table, $path)
+    
+    oec_report ($table; $prefix, $suffix)
+    
+    oec_update ($table, $path, $jed)
+
+This set of helper methods consists of thin wrappers around the corresponding
+CVS::Table methods. The `default` value is taken to be “-”. The `oec_update`
+parses fitter report and updates GOE table from data found in JED file. In
+all other respects, they behave like the corresponding methods from the
+CVS::Table module.
+
+## Atmel::F1500::OEM — Global Output Enable Position Mapping
+
+Device configuration helper (fuse position reader):
+
+    oem_read_jed ($path) → \%data
+
+* `oem_read_jed` — Reads GOE position mapping. Returns a mapping from a GOE
+  index to the address in JEDEC file.
+
+Global Output Enable Position Mapping single-row table helpers:
+
+    oem_alloc ($cols)
+    oem_load  ($cols, $path)
+    oem_save  ($row, $path)
+    
+    oem_report ($row; $prefix, $suffix)
+    
+    oem_update ($row, $jed)
+
+This set of helper methods consists of thin wrappers around the corresponding
+CVS::Row methods. The `default` value is taken to be “-”. The `oem_update`
+updates GOE position mapping from data found in JED file. In all other
+respects, they behave like the corresponding methods from the CVS::Row
+module.
+
+## Atmel::F1500::PTC — Product Term Configuration Mapping
+
+Device configuration helper (fuse reader):
+
+    ptc_read_jed ($path) → \%data
+
+* `ptc_read_jed` — Reads PTs configuration. Returns a mapping from a MC
+  number to a mapping from PT number to the string of configuration bits read
+  from the suplied JEDEC file.
+
+Product Term Configuration Mapping single-row table helpers:
+
+    ptc_alloc ($cols)
+    ptc_load  ($cols, $path)
+    ptc_save  ($row, $path)
+    
+    ptc_report ($row; $prefix, $suffix)
+    
+    ptc_update ($row, $jed)
+
+This set of helper methods consists of thin wrappers around the corresponding
+CVS::Row methods. The `default` value is taken to be “-”. The `ptc_update`
+updates PT mapping from data found in JED file. In all other respects, they
+behave like the corresponding methods from the CVS::Row module.
+
+## Atmel::F1500::PTM — Product Term Position Mapping
+
+Device configuration helper (fuse position reader):
+
+    ptm_read_jed ($path) → \%data
+
+* `ptm_read_jed` — Reads PT position mapping. Returns a mapping from a MC
+  number to a mapping from PT number to the address in JEDEC file.
+
+Product Term Position Mapping table helpers:
+
+    ptm_alloc ($cols, $rows)
+    ptm_load  ($cols, $rows, $path)
+    ptm_save  ($table, $path)
+    
+    ptm_report ($table; $prefix, $suffix)
+    
+    ptm_update ($table, $jed)
+
+This set of helper methods consists of thin wrappers around the corresponding
+CVS::Table methods. The `default` value is taken to be “-”. The `ptm_update`
+updates PT position mapping from data found in JED file. In all other
+respects, they behave like the corresponding methods from the CVS::Table
+module.
+
+## Atmel::F1500::Tools — Source Compilation and Fitter Tools
+
+Public interface:
+
+    cupl    ($path)                 → bool
+    fit     ($path; $device, @opts) → bool
+    compile ($path; $device, @opts) → bool
+
+* `cupl` — Compile CUPL source without expression optimisation, returns true
+  on success.
+* `fit` — Fit compiled CUPL source to specified device, returns true on
+  success.
+* `compile` — Compile CUPL source (w/o optimisation) if source exists and/or
+  fit compiled CUPL source to specified device, returns true on success.
+

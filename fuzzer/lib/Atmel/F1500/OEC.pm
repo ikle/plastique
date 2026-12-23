@@ -1,5 +1,5 @@
 #
-# Global Output Enable Mapping for Atmel ATF1500 family
+# Global Output Enable Configuration Mapping for Atmel ATF1500 family
 #
 # Copyright (c) 2025 Alexei A. Smekalkine <ikle@ikle.ru>
 #
@@ -54,7 +54,7 @@ sub oec_make_umap ($) {
 #
 # Reads GOE configuration
 #
-# Returns a mapping the GOE index to the active GOE column number for
+# Returns a mapping from GOE index to the active GOE column number for
 # the given output.
 #
 sub oec_read_jed ($$) {

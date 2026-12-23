@@ -103,7 +103,7 @@ sub oem_report ($;$$) {
 }
 
 #
-# Updates MC position mapping
+# Updates GOE position mapping
 #
 sub oem_update ($$) {
 	my ($row, $jed) = @_;
