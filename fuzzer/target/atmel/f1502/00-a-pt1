@@ -16,8 +16,8 @@ use File::Basename	qw (basename dirname);
 use File::Copy		qw (copy);
 use File::Path		qw (mkpath rmtree);
 
+use Atmel::F1500::IMC;
 use Atmel::F1500::PTC;
-use Atmel::F1500::UIM;
 use Atmel::F1502;
 
 my $path = 'work/test';
@@ -110,7 +110,7 @@ sub make_map ($$$$$) {
 	my $mask = 0x3F;
 	my $src  = make_sources ($base, $target, '');
 	my $pins = get_pin_remap ($path);
-	my $rev  = uim_revmap ($path, $lab);
+	my $rev  = imc_revmap ($path, $lab);
 
 	for (my $i = 0; $i < 96; ++$i) {
 		next unless ($pos->[$i] & $mask) == (~$neg->[$i] & $mask);

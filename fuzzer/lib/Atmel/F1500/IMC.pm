@@ -6,7 +6,7 @@
 # SPDX-License-Identifier: BSD-2-Clause
 #
 
-package Atmel::F1500::UIM;
+package Atmel::F1500::IMC;
 
 use strict;
 use warnings;
@@ -16,13 +16,13 @@ require Exporter;
 our @ISA = qw (Exporter);
 
 our @EXPORT = qw (
-	uim_read_jed
-	uim_alloc
-	uim_load
-	uim_save
-	uim_report
-	uim_update
-	uim_revmap
+	imc_read_jed
+	imc_alloc
+	imc_load
+	imc_save
+	imc_report
+	imc_update
+	imc_revmap
 );
 
 use CVS::Table;
@@ -33,9 +33,9 @@ use CVS::Table;
 # We assume that the value in JED consists of `cols' bits, the active
 # column is marked with zero, all others with one.
 #
-# Note, this is a private function used by uim_read_jed.
+# Note, this is a private function used by imc_read_jed.
 #
-sub uim_make_umap ($) {
+sub imc_make_umap ($) {
 	my ($cols) = @_;
 	my %umap;
 
@@ -58,9 +58,9 @@ sub uim_make_umap ($) {
 # Returns a mapping from a LAB name to a mapping from the UIM output index
 # to the active UIM column number for the given output.
 #
-sub uim_read_jed ($$$) {
+sub imc_read_jed ($$$) {
 	my ($cols, $rows, $path) = @_;
-	my %umap = uim_make_umap ($cols);
+	my %umap = imc_make_umap ($cols);
 	my %data;
 
 	open my $jed, '<', "$path.jed" or die "E: Cannot open $path.jed\n";
@@ -82,7 +82,7 @@ sub uim_read_jed ($$$) {
 # Creates a table of `cols' columns and `rows' rows filled with the default
 # value (hyphen -- unknown connection).
 #
-sub uim_alloc ($$) {
+sub imc_alloc ($$) {
 	my ($cols, $rows) = @_;
 
 	return table_alloc ($cols, $rows, '-');
@@ -92,7 +92,7 @@ sub uim_alloc ($$) {
 # Loads UIM table from the specified CSV file. If the file cannot be
 # opened, returns an empty table.
 #
-sub uim_load ($$$) {
+sub imc_load ($$$) {
 	my ($cols, $rows, $path) = @_;
 
 	return table_load ($cols, $rows, $path, '-');
@@ -101,7 +101,7 @@ sub uim_load ($$$) {
 #
 # Saves the UIM table to the specified file.
 #
-sub uim_save ($$) {
+sub imc_save ($$) {
 	my ($table, $path) = @_;
 
 	return table_save ($table, $path);
@@ -111,7 +111,7 @@ sub uim_save ($$) {
 # Generates and prints a report of the known UIM configuration and its
 # coverage.
 #
-sub uim_report ($;$$) {
+sub imc_report ($;$$) {
 	my ($table, $prefix, $suffix) = @_;
 
 	return table_report ($table, '-', $prefix, $suffix);
@@ -120,7 +120,7 @@ sub uim_report ($;$$) {
 #
 # Parses fitter report and updates UIM table
 #
-sub uim_update ($$$) {
+sub imc_update ($$$) {
 	my ($table, $path, $jed) = @_;
 	my $lab;
 
@@ -152,7 +152,7 @@ sub uim_update ($$$) {
 	}
 }
 
-sub uim_revmap ($$) {
+sub imc_revmap ($$) {
 	my ($path, $lab) = @_;
 	my $cur;
 	my %map;

@@ -16,6 +16,7 @@ require Exporter;
 our @ISA = qw (Exporter);
 
 use Atmel::F1500::Fuzzer;
+use Atmel::F1500::IMC;
 use Atmel::F1500::IMP;
 use Atmel::F1500::MCC;
 use Atmel::F1500::MCP;
@@ -24,7 +25,6 @@ use Atmel::F1500::OEP;
 use Atmel::F1500::PTC;
 use Atmel::F1500::PTP;
 use Atmel::F1500::Tools;
-use Atmel::F1500::UIM;
 
 our @EXPORT = qw (
 	ptc_read_jed
@@ -47,7 +47,7 @@ sub f1502_alloc () {
 	$o{'oep'} = oep_alloc (6);
 	$o{'ptp'} = ptp_alloc (5, 32);
 
-	$o{'uim'} = uim_alloc (5, 40);
+	$o{'imc'} = imc_alloc (5, 40);
 	$o{'mcc'} = mcc_alloc (12, 32);
 	$o{'oec'} = oec_alloc (5, 6);
 	$o{'ptc'} = ptc_alloc (96);
@@ -64,7 +64,7 @@ sub f1502_load ($) {
 	$o{'oep'} = oep_load (6,     "$db/atmel/f1502/oep");
 	$o{'ptp'} = ptp_load (5, 32, "$db/atmel/f1502/ptp");
 
-	$o{'uim'} = uim_load (5, 40, "$db/atmel/f1502/uim");
+	$o{'imc'} = imc_load (5, 40, "$db/atmel/f1502/imc");
 	$o{'mcc'} = mcc_load (12, 32,"$db/atmel/f1502/mcc");
 	$o{'oec'} = oec_load (5, 6,  "$db/atmel/f1502/oec");
 	$o{'ptc'} = ptc_load (96,    "$db/atmel/f1502/ptc");
@@ -80,7 +80,7 @@ sub f1502_save ($$) {
 	oep_save ($o->{'oep'}, "$db/atmel/f1502/oep");
 	ptp_save ($o->{'ptp'}, "$db/atmel/f1502/ptp");
 
-	uim_save ($o->{'uim'}, "$db/atmel/f1502/uim");
+	imc_save ($o->{'imc'}, "$db/atmel/f1502/imc");
 	mcc_save ($o->{'mcc'}, "$db/atmel/f1502/mcc");
 	oec_save ($o->{'oec'}, "$db/atmel/f1502/oec");
 	ptc_save ($o->{'ptc'}, "$db/atmel/f1502/ptc");
@@ -94,7 +94,7 @@ sub f1502_report ($) {
 	oep_report ($o->{'oep'}, "# GOE Position Mapping\n\n", "\n");
 	ptp_report ($o->{'ptp'}, "# PT Position Mapping\n\n", "\n");
 
-	uim_report ($o->{'uim'}, "# UIM Mapping\n\n", "\n");
+	imc_report ($o->{'imc'}, "# UIM Mapping\n\n", "\n");
 	mcc_report ($o->{'mcc'}, "# MC Configuration\n\n", "\n");
 	oec_report ($o->{'oec'}, "# GOE Mapping\n\n", "\n");
 	ptc_report ($o->{'ptc'}, "# PT Configuration\n\n", "\n");
@@ -108,7 +108,7 @@ sub f1502_update ($$) {
 	oep_update ($o->{'oep'},        oep_read_jed (       $path));
 	ptp_update ($o->{'ptp'},        ptp_read_jed (       $path));
 
-	uim_update ($o->{'uim'}, $path, uim_read_jed (5, 40, $path));
+	imc_update ($o->{'imc'}, $path, imc_read_jed (5, 40, $path));
 }
 
 sub make_mcc_sample ($$$) {
