@@ -1,7 +1,7 @@
 #
 # ATF1500 Family Fuzzer Helpers
 #
-# Copyright (c) 2025 Alexei A. Smekalkine <ikle@ikle.ru>
+# Copyright (c) 2025-2026 Alexei A. Smekalkine <ikle@ikle.ru>
 #
 # SPDX-License-Identifier: BSD-2-Clause
 #
@@ -45,6 +45,22 @@ sub make_base ($$) {
 }
 
 #
+# Get PLD Header
+#
+sub get_head ($) {
+	my ($o) = @_;
+
+	return $o->{head}    if defined $o->{head};
+	return "$0-base.pld" if -e "$0-base.pld";
+
+	my $D = dirname ($0);
+
+	return "$D/base.pld" if -e "$D/base.pld";
+
+	die "E: Cannot find PLD header\n";
+}
+
+#
 # Generate and compile pin option test
 #
 sub make_opt_sample ($$$$) {
@@ -55,7 +71,7 @@ sub make_opt_sample ($$$$) {
 	my $dev   = $o->{dev};
 	my $opt   = $o->{opt};
 
-	my $test  = make_base ($path, $o->{head});
+	my $test  = make_base ($path, get_head ($o));
 	my $base  = (ord ($lab) - ord ('A')) * $count + 1;
 
 	my @a = map { 'P' . ($base + $_) } grep { $_ >= $start } @{$pos};
@@ -97,7 +113,7 @@ sub make_test_sample ($$$) {
 	my $rows = $o->{rows};
 	my $lab  = $o->{lab};
 
-	my $test = make_base ($path, $o->{head});
+	my $test = make_base ($path, get_head ($o));
 
 	if (defined $o->{pins}) {
 		print $test "\n/* pin mapping */\n\n";

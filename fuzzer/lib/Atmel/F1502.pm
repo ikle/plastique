@@ -163,7 +163,6 @@ sub f1502_mcc_search ($$) {
 	$c->{order} = 5  unless defined $o->{order};
 
 	$c->{path}  = 'work/test'   unless defined $o->{path};
-	$c->{head}  = "$0-base.pld" unless defined $o->{head};
 	$c->{dev}   = 'P1502C44'    unless defined $o->{dev};
 	$c->{conf}  = $o;
 
