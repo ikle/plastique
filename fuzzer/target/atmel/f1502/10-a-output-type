@@ -2,7 +2,7 @@
 #
 # Fuzzer script to detect Atmel ATF1502 Output Type configuration
 #
-# Copyright (c) 2025 Alexei A. Smekalkine <ikle@ikle.ru>
+# Copyright (c) 2025-2026 Alexei A. Smekalkine <ikle@ikle.ru>
 #
 # SPDX-License-Identifier: BSD-2-Clause
 #
@@ -34,6 +34,7 @@ my %conf_0 = (
 	'name'	=> 'OC_',		# prefix name of source bits	(req)
 	'lab'	=> 'A',			# LAB name to test
 
+	'props'	=> ['logic_doubling on'],
 	'pins'	=> 'C44-fb',
 	'base'	=> ['data = OE1 & GCLR;'],
 	'on'	=> ['P{n} = data;'],
@@ -50,6 +51,7 @@ my %conf_1 = (
 	'name'	=> 'OC_',		# prefix name of source bits	(req)
 	'lab'	=> 'A',			# LAB name to test
 
+	'props'	=> ['logic_doubling on'],
 	'pins'	=> 'C44-fb',
 	'base'	=> ['[P17..P32].d  = [F1..F16];',
 		    '[P17..P32].ck = GCK2;',
