@@ -1,0 +1,45 @@
+#!/usr/bin/perl -Ilib
+#
+# Fuzzer script to detect Atmel ATF1502 MC Clock PT configuration
+#
+# Copyright (c) 2025-2026 Alexei A. Smekalkine <ikle@ikle.ru>
+#
+# SPDX-License-Identifier: BSD-2-Clause
+#
+
+use strict;
+use warnings;
+
+use Atmel::F1500::MCC;
+use Atmel::F1502;
+
+#
+# PM4 -- Mask-out PT4 -- disable for OR, enable for PCK/PCE
+#
+# Bit at column 0, middle, active-high  -- PM4
+# Bit at column 7, middle, active-high  -- CE
+#
+# PTCK = PM4 ? PT4 : 1
+# ck   = CK1 ? (CK0 ? GCK3 : (CE ? PTCK : GCK2)) :
+#              (CK0 ? GCK1 : GND               )
+#
+# ce   = CE | PTCK
+#
+my %conf = (
+	'name'	=> 'PM4_',		# prefix name of source bits	(req)
+	'lab'	=> 'B',			# LAB name to test
+
+	'pins'	=> 'C44',
+	'base'	=> ['[P17..P32].d  = [P1..P16];'],
+	'on'	=> ['P{n}.ck = OE1 & P2;'],
+	'off'	=> ['P{n}.ck = GCK2;'],
+);
+
+my $o   = f1502_load ('db');
+my $mcc = f1502_mcc_search ($o, \%conf);
+
+mcc_update_add ($o->{'mcc'}, $mcc) if defined $mcc;
+
+f1502_report ($o);
+f1502_save   ($o, 'db');
+
