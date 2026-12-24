@@ -94,7 +94,7 @@ sub f1502_report ($) {
 	oep_report ($o->{'oep'}, "# GOE Position Mapping\n\n", "\n");
 	ptp_report ($o->{'ptp'}, "# PT Position Mapping\n\n", "\n");
 
-	uim_report ($o->{'uim'}, "# UIM Mapping\n\n");
+	uim_report ($o->{'uim'}, "# UIM Mapping\n\n", "\n");
 	mcc_report ($o->{'mcc'}, "# MC Configuration\n\n", "\n");
 	oec_report ($o->{'oec'}, "# GOE Mapping\n\n", "\n");
 	ptc_report ($o->{'ptc'}, "# PT Configuration\n\n", "\n");
