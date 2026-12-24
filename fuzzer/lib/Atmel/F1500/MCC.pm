@@ -1,7 +1,7 @@
 #
 # Macro Cell Configuration Mapping for Atmel ATF1500 family
 #
-# Copyright (c) 2025 Alexei A. Smekalkine <ikle@ikle.ru>
+# Copyright (c) 2025-2026 Alexei A. Smekalkine <ikle@ikle.ru>
 #
 # SPDX-License-Identifier: BSD-2-Clause
 #
