@@ -1,5 +1,34 @@
 # Atmel ATF1500 family Mapping Helpers
 
+## Atmel::F1500::IMC — Interconnect Matrix Configuration Mapping
+
+Device configuration helper (fuse reader):
+
+    imc_read_jed ($cols, $rows, $path) → \%data
+
+* `imc_read_jed` — Reads UIMs configuration. Returns a mapping from a LAB
+  name to a mapping from the UIM output index to the active UIM column number
+  for the given output.
+
+Interconnect Matrix Configuration table helpers:
+
+    imc_alloc ($cols, $rows)
+    imc_load  ($cols, $rows, $path)
+    imc_save  ($table, $path)
+    
+    imc_report ($table; $prefix, $suffix)
+    
+    imc_update     ($table, $other)
+
+Function `imc_update` parses fitter report and updates UIM table. Function
+`imc_revmap` parses fitter report and returns maping from matrix input source
+name to selected multiplexer number.
+
+All other helper methods are thin wrappers around the corresponding
+CVS::Table methods. The `default` value is taken to be “-”. In all other
+respects, they behave like the corresponding methods from the CVS::Table
+module.
+
 ## Atmel::F1500::MCC — Macro Cell Configuration Mapping
 
 Device configuration helpers (fuse and fuse position readers):
