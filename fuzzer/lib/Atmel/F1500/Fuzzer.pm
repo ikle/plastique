@@ -111,11 +111,14 @@ sub make_test_sample ($$$) {
 		print $test "$_\n" for @{$o->{base}};
 	}
 
+	my $li = ord ($lab) - ord ('A');
+	my $ns = $li * 16 + 1;
+
 	if (defined $o->{on}) {
 		print $test "\n/* on expressions */\n\n";
 
 		for my $i (@{$pos}) {
-			my ($n, $m) = (1 + $i, 17 + $i);
+			my ($n, $m) = ($ns + $i, 17 + $i);
 
 			for my $line (@{$o->{on}}) {
 				my $s = $line;
@@ -132,7 +135,7 @@ sub make_test_sample ($$$) {
 		print $test "\n/* off expressions */\n\n";
 
 		for my $i (@{$neg}) {
-			my ($n, $m) = (1 + $i, 17 + $i);
+			my ($n, $m) = ($ns + $i, 17 + $i);
 
 			for my $line (@{$o->{off}}) {
 				my $s = $line;
