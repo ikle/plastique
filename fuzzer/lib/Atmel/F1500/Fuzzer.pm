@@ -49,8 +49,10 @@ sub get_head ($) {
 #
 # Make PLD base, return opened file
 #
-sub make_base ($$) {
-	my ($path, $head) = @_;
+sub make_base ($) {
+	my ($o) = @_;
+	my $head = get_head ($o);
+	my $path = $o->{path};
 
 	mkpath (dirname ($path));
 	copy ($head, "$path.pld") or die "E: Cannot copy $head to $path.pld\n";
@@ -63,15 +65,16 @@ sub make_base ($$) {
 #
 # Generate and compile pin option test
 #
-sub make_opt_sample ($$$$) {
-	my ($o, $path, $pos, $neg) = @_;
+sub make_opt_sample ($$$) {
+	my ($o, $pos, $neg) = @_;
 	my $start = defined $o->{start} ? $o->{start} : 0;
 	my $count = $o->{count};
 	my $lab   = $o->{lab};
+	my $path  = $o->{path};
 	my $dev   = $o->{dev};
 	my $opt   = $o->{opt};
 
-	my $test  = make_base ($path, get_head ($o));
+	my $test  = make_base ($o);
 	my $base  = (ord ($lab) - ord ('A')) * $count + 1;
 
 	my @a = map { 'P' . ($base + $_) } grep { $_ >= $start } @{$pos};
@@ -98,7 +101,7 @@ sub pin_opt_sample ($$$) {
 	my $rows = $o->{rows};
 	my $lab  = $o->{lab};
 
-	return undef unless make_opt_sample ($o, $path, $pos, $neg);
+	return undef unless make_opt_sample ($o, $pos, $neg);
 	return mcc_read_conf ($cols, $rows, $path, $lab);
 }
 
@@ -113,7 +116,7 @@ sub make_test_sample ($$$) {
 	my $rows = $o->{rows};
 	my $lab  = $o->{lab};
 
-	my $test = make_base ($path, get_head ($o));
+	my $test = make_base ($o);
 
 	if (defined $o->{pins}) {
 		print $test "\n/* pin mapping */\n\n";

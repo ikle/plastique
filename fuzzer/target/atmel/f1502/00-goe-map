@@ -23,7 +23,7 @@ my %conf = (
 sub make_fb_sample ($$$$$) {
 	my ($o, $c, $d, $s, $node) = @_;
 	my $path = $c->{path};
-	my $test = make_base ($path, $c->{head});
+	my $test = make_base ($c);
 
 	my ($ds, $de, $ss, $se) = ($d, $d + 1, $s, $s + 1);
 
@@ -46,7 +46,7 @@ sub make_fb_sample ($$$$$) {
 sub make_pin_sample ($$$$$) {
 	my ($o, $c, $d, $s, $pin) = @_;
 	my $path = $c->{path};
-	my $test = make_base ($path, $c->{head});
+	my $test = make_base ($c);
 
 	my ($ds, $de, $ss, $se) = ($d, $d + 1, $s, $s + 1);
 
