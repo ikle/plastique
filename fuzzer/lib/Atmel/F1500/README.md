@@ -29,6 +29,31 @@ CVS::Table methods. The `default` value is taken to be “-”. In all other
 respects, they behave like the corresponding methods from the CVS::Table
 module.
 
+## Atmel::F1500::IMP — Interconnect Matrix Position Mapping
+
+Device configuration helpers (fuse position readers):
+
+    imp_read_jed ($path) → \%data
+
+* `imp_read_jed` — Reads UIM position mapping. Returns a mapping from a LAB
+  name to a mapping from mux number to the address in JEDEC file.
+
+Interconnect Matrix Position Mapping table helpers:
+
+    imp_alloc ($cols, $rows)
+    imp_load  ($cols, $rows, $path)
+    imp_save  ($table, $path)
+    
+    imp_report ($table; $prefix, $suffix)
+    
+    imp_update ($table, $jed)
+
+This set of helper methods consists of thin wrappers around the corresponding
+CVS::Table methods. The `default` value is taken to be “-”. The `imp_update`
+updates UIP position mapping from data found in JED file. In all other
+respects, they behave like the corresponding methods from the CVS::Table
+module.
+
 ## Atmel::F1500::MCC — Macro Cell Configuration Mapping
 
 Device configuration helpers (fuse and fuse position readers):
