@@ -44,13 +44,13 @@ sub f1502_alloc () {
 
 	$o{'pim'} = pim_alloc (2, 40);
 	$o{'mcp'} = mcp_alloc (12, 2);
-	$o{'ptp'} = ptp_alloc (5, 32);
 	$o{'oep'} = oep_alloc (6);
+	$o{'ptp'} = ptp_alloc (5, 32);
 
+	$o{'uim'} = uim_alloc (5, 40);
+	$o{'mcc'} = mcc_alloc (12, 32);
 	$o{'oec'} = oec_alloc (5, 6);
 	$o{'ptc'} = ptc_alloc (96);
-	$o{'mcc'} = mcc_alloc (12, 32);
-	$o{'uim'} = uim_alloc (5, 40);
 
 	return \%o;
 }
@@ -60,14 +60,14 @@ sub f1502_load ($) {
 	my %o;
 
 	$o{'pim'} = pim_load (2, 40, "$db/atmel/f1502/pim");
-	$o{'ptp'} = ptp_load (5, 32, "$db/atmel/f1502/ptp");
 	$o{'mcp'} = mcp_load (12, 2, "$db/atmel/f1502/mcp");
 	$o{'oep'} = oep_load (6,     "$db/atmel/f1502/oep");
+	$o{'ptp'} = ptp_load (5, 32, "$db/atmel/f1502/ptp");
 
+	$o{'uim'} = uim_load (5, 40, "$db/atmel/f1502/uim");
+	$o{'mcc'} = mcc_load (12, 32,"$db/atmel/f1502/mcc");
 	$o{'oec'} = oec_load (5, 6,  "$db/atmel/f1502/oec");
 	$o{'ptc'} = ptc_load (96,    "$db/atmel/f1502/ptc");
-	$o{'mcc'} = mcc_load (12, 32,"$db/atmel/f1502/mcc");
-	$o{'uim'} = uim_load (5, 40, "$db/atmel/f1502/uim");
 
 	return \%o;
 }
@@ -76,37 +76,37 @@ sub f1502_save ($$) {
 	my ($o, $db) = @_;
 
 	pim_save ($o->{'pim'}, "$db/atmel/f1502/pim");
-	ptp_save ($o->{'ptp'}, "$db/atmel/f1502/ptp");
 	mcp_save ($o->{'mcp'}, "$db/atmel/f1502/mcp");
 	oep_save ($o->{'oep'}, "$db/atmel/f1502/oep");
+	ptp_save ($o->{'ptp'}, "$db/atmel/f1502/ptp");
 
+	uim_save ($o->{'uim'}, "$db/atmel/f1502/uim");
+	mcc_save ($o->{'mcc'}, "$db/atmel/f1502/mcc");
 	oec_save ($o->{'oec'}, "$db/atmel/f1502/oec");
 	ptc_save ($o->{'ptc'}, "$db/atmel/f1502/ptc");
-	mcc_save ($o->{'mcc'}, "$db/atmel/f1502/mcc");
-	uim_save ($o->{'uim'}, "$db/atmel/f1502/uim");
 }
 
 sub f1502_report ($) {
 	my ($o) = @_;
 
 	pim_report ($o->{'pim'}, "# UIM Position Mapping\n\n", "\n");
-	ptp_report ($o->{'ptp'}, "# PT Position Mapping\n\n", "\n");
 	mcp_report ($o->{'mcp'}, "# MC Position Mapping\n\n", "\n");
 	oep_report ($o->{'oep'}, "# GOE Position Mapping\n\n", "\n");
+	ptp_report ($o->{'ptp'}, "# PT Position Mapping\n\n", "\n");
 
+	uim_report ($o->{'uim'}, "# UIM Mapping\n\n");
+	mcc_report ($o->{'mcc'}, "# MC Configuration\n\n", "\n");
 	oec_report ($o->{'oec'}, "# GOE Mapping\n\n", "\n");
 	ptc_report ($o->{'ptc'}, "# PT Configuration\n\n", "\n");
-	mcc_report ($o->{'mcc'}, "# MC Configuration\n\n", "\n");
-	uim_report ($o->{'uim'}, "# UIM Mapping\n\n");
 }
 
 sub f1502_update ($$) {
 	my ($o, $path) = @_;
 
 	pim_update ($o->{'pim'},        pim_read_jed (       $path));
-	ptp_update ($o->{'ptp'},        ptp_read_jed (       $path));
 	mcp_update ($o->{'mcp'},        mcp_read_jed (       $path));
 	oep_update ($o->{'oep'},        oep_read_jed (       $path));
+	ptp_update ($o->{'ptp'},        ptp_read_jed (       $path));
 
 	uim_update ($o->{'uim'}, $path, uim_read_jed (5, 40, $path));
 }
