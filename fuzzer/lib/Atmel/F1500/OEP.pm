@@ -6,7 +6,7 @@
 # SPDX-License-Identifier: BSD-2-Clause
 #
 
-package Atmel::F1500::OEM;
+package Atmel::F1500::OEP;
 
 use strict;
 use warnings;
@@ -16,12 +16,12 @@ require Exporter;
 our @ISA = qw (Exporter);
 
 our @EXPORT = qw (
-	oem_read_jed
-	oem_alloc
-	oem_load
-	oem_save
-	oem_report
-	oem_update
+	oep_read_jed
+	oep_alloc
+	oep_load
+	oep_save
+	oep_report
+	oep_update
 );
 
 use CVS::Row;
@@ -31,7 +31,7 @@ use CVS::Row;
 #
 # Returns a mapping from a GOE index to the address in JEDEC file
 #
-sub oem_read_jed ($) {
+sub oep_read_jed ($) {
 	my ($path) = @_;
 	my ($cols, $addr);
 	my %data;
@@ -67,7 +67,7 @@ sub oem_read_jed ($) {
 # Creates a row with `cols' columns filled with the default value
 # (hyphen -- unknown position).
 #
-sub oem_alloc ($) {
+sub oep_alloc ($) {
 	my ($cols) = @_;
 
 	return row_alloc ($cols, '-');
@@ -77,7 +77,7 @@ sub oem_alloc ($) {
 # Loads GOE position map from the specified CSV file. If the file cannot be
 # opened, returns an empty map.
 #
-sub oem_load ($$) {
+sub oep_load ($$) {
 	my ($cols, $path) = @_;
 
 	return row_load ($cols, $path, '-');
@@ -86,7 +86,7 @@ sub oem_load ($$) {
 #
 # Saves the GOE position map to the specified file.
 #
-sub oem_save ($$) {
+sub oep_save ($$) {
 	my ($row, $path) = @_;
 
 	return row_save ($row, $path);
@@ -96,7 +96,7 @@ sub oem_save ($$) {
 # Generates and prints a report of the known GOE position map and its
 # coverage.
 #
-sub oem_report ($;$$) {
+sub oep_report ($;$$) {
 	my ($row, $prefix, $suffix) = @_;
 
 	return row_report ($row, '-', $prefix, $suffix);
@@ -105,7 +105,7 @@ sub oem_report ($;$$) {
 #
 # Updates GOE position mapping
 #
-sub oem_update ($$) {
+sub oep_update ($$) {
 	my ($row, $jed) = @_;
 	my $cols = scalar @{$row};
 

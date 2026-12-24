@@ -19,7 +19,7 @@ use Atmel::F1500::Fuzzer;
 use Atmel::F1500::MCC;
 use Atmel::F1500::MCP;
 use Atmel::F1500::OEC;
-use Atmel::F1500::OEM;
+use Atmel::F1500::OEP;
 use Atmel::F1500::PIM;
 use Atmel::F1500::PTC;
 use Atmel::F1500::PTM;
@@ -45,7 +45,7 @@ sub f1502_alloc () {
 	$o{'pim'} = pim_alloc (2, 40);
 	$o{'mcp'} = mcp_alloc (12, 2);
 	$o{'ptm'} = ptm_alloc (5, 32);
-	$o{'oem'} = oem_alloc (6);
+	$o{'oep'} = oep_alloc (6);
 
 	$o{'oec'} = oec_alloc (5, 6);
 	$o{'ptc'} = ptc_alloc (96);
@@ -62,7 +62,7 @@ sub f1502_load ($) {
 	$o{'pim'} = pim_load (2, 40, "$db/atmel/f1502/pim");
 	$o{'ptm'} = ptm_load (5, 32, "$db/atmel/f1502/ptm");
 	$o{'mcp'} = mcp_load (12, 2, "$db/atmel/f1502/mcp");
-	$o{'oem'} = oem_load (6,     "$db/atmel/f1502/oem");
+	$o{'oep'} = oep_load (6,     "$db/atmel/f1502/oep");
 
 	$o{'oec'} = oec_load (5, 6,  "$db/atmel/f1502/oec");
 	$o{'ptc'} = ptc_load (96,    "$db/atmel/f1502/ptc");
@@ -78,7 +78,7 @@ sub f1502_save ($$) {
 	pim_save ($o->{'pim'}, "$db/atmel/f1502/pim");
 	ptm_save ($o->{'ptm'}, "$db/atmel/f1502/ptm");
 	mcp_save ($o->{'mcp'}, "$db/atmel/f1502/mcp");
-	oem_save ($o->{'oem'}, "$db/atmel/f1502/oem");
+	oep_save ($o->{'oep'}, "$db/atmel/f1502/oep");
 
 	oec_save ($o->{'oec'}, "$db/atmel/f1502/oec");
 	ptc_save ($o->{'ptc'}, "$db/atmel/f1502/ptc");
@@ -92,7 +92,7 @@ sub f1502_report ($) {
 	pim_report ($o->{'pim'}, "# UIM Position Mapping\n\n", "\n");
 	ptm_report ($o->{'ptm'}, "# PT Position Mapping\n\n", "\n");
 	mcp_report ($o->{'mcp'}, "# MC Position Mapping\n\n", "\n");
-	oem_report ($o->{'oem'}, "# GOE Position Mapping\n\n", "\n");
+	oep_report ($o->{'oep'}, "# GOE Position Mapping\n\n", "\n");
 
 	oec_report ($o->{'oec'}, "# GOE Mapping\n\n", "\n");
 	ptc_report ($o->{'ptc'}, "# PT Configuration\n\n", "\n");
@@ -106,7 +106,7 @@ sub f1502_update ($$) {
 	pim_update ($o->{'pim'},        pim_read_jed (       $path));
 	ptm_update ($o->{'ptm'},        ptm_read_jed (       $path));
 	mcp_update ($o->{'mcp'},        mcp_read_jed (       $path));
-	oem_update ($o->{'oem'},        oem_read_jed (       $path));
+	oep_update ($o->{'oep'},        oep_read_jed (       $path));
 
 	uim_update ($o->{'uim'}, $path, uim_read_jed (5, 40, $path));
 }

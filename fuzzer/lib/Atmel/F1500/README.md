@@ -81,27 +81,27 @@ parses fitter report and updates GOE table from data found in JED file. In
 all other respects, they behave like the corresponding methods from the
 CVS::Table module.
 
-## Atmel::F1500::OEM — Global Output Enable Position Mapping
+## Atmel::F1500::OEP — Global Output Enable Position Mapping
 
 Device configuration helper (fuse position reader):
 
-    oem_read_jed ($path) → \%data
+    oep_read_jed ($path) → \%data
 
-* `oem_read_jed` — Reads GOE position mapping. Returns a mapping from a GOE
+* `oep_read_jed` — Reads GOE position mapping. Returns a mapping from a GOE
   index to the address in JEDEC file.
 
 Global Output Enable Position Mapping single-row table helpers:
 
-    oem_alloc ($cols)
-    oem_load  ($cols, $path)
-    oem_save  ($row, $path)
+    oep_alloc ($cols)
+    oep_load  ($cols, $path)
+    oep_save  ($row, $path)
     
-    oem_report ($row; $prefix, $suffix)
+    oep_report ($row; $prefix, $suffix)
     
-    oem_update ($row, $jed)
+    oep_update ($row, $jed)
 
 This set of helper methods consists of thin wrappers around the corresponding
-CVS::Row methods. The `default` value is taken to be “-”. The `oem_update`
+CVS::Row methods. The `default` value is taken to be “-”. The `oep_update`
 updates GOE position mapping from data found in JED file. In all other
 respects, they behave like the corresponding methods from the CVS::Row
 module.
