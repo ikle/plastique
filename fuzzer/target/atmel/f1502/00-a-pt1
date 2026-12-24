@@ -30,7 +30,8 @@ sub make_sources ($$$) {
 		push (@src, "${f}P$i") unless ($i == $base or $i == $target);
 	}
 
-	for (my $i = 20; $i <= 29; ++$i) {
+#	for (my $i = 4; $i <= 13; ++$i) {	# LAB B
+	for (my $i = 20; $i <= 29; ++$i) {	# LAB A
 		push (@src, "${f}F$i");
 	}
 
@@ -128,10 +129,10 @@ sub ptc_update_one ($$$$) {
 	my ($o, $lab, $base, $target) = @_;
 	my $map;
 
-	$map = make_map ($path, 'A', $base, $target, 'P');
+	$map = make_map ($path, $lab, $base, $target, 'P');
 	ptc_update ($o->{'ptc'}, $map) if defined $map;
 
-	$map = make_map ($path, 'A', $base, $target, 'N');
+	$map = make_map ($path, $lab, $base, $target, 'N');
 	ptc_update ($o->{'ptc'}, $map) if defined $map;
 
 	f1502_update ($o, $path);
@@ -139,11 +140,13 @@ sub ptc_update_one ($$$$) {
 
 sub ptc_update_lab ($$) {
 	my ($o, $lab) = @_;
+	my $i = ord ($lab) - ord ('A');
+	my $s = $i * 16;
 
-	ptc_update_one ($o, 'A', 2, 1);
+	ptc_update_one ($o, $lab, $s + 2, $s + 1);
 
-	for (my $target = 2; $target <= 16; ++$target) {
-		ptc_update_one ($o, 'A', 1, $target);
+	for (my $target = $s + 2; $target <= ($s + 16); ++$target) {
+		ptc_update_one ($o, $lab, $s + 1, $target);
 	}
 }
 
