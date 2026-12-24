@@ -31,20 +31,6 @@ use Atmel::F1500::Tools;
 use MAP::Fuzzer;
 
 #
-# Make PLD base, return opened file
-#
-sub make_base ($$) {
-	my ($path, $head) = @_;
-
-	mkpath (dirname ($path));
-	copy ($head, "$path.pld") or die "E: Cannot copy $head to $path.pld\n";
-
-	open my $test, '>>', "$path.pld" or die "E: Cannot open $path.pld file\n";
-
-	return $test;
-}
-
-#
 # Get PLD Header
 #
 sub get_head ($) {
@@ -58,6 +44,20 @@ sub get_head ($) {
 	return "$D/base.pld" if -e "$D/base.pld";
 
 	die "E: Cannot find PLD header\n";
+}
+
+#
+# Make PLD base, return opened file
+#
+sub make_base ($$) {
+	my ($path, $head) = @_;
+
+	mkpath (dirname ($path));
+	copy ($head, "$path.pld") or die "E: Cannot copy $head to $path.pld\n";
+
+	open my $test, '>>', "$path.pld" or die "E: Cannot open $path.pld file\n";
+
+	return $test;
 }
 
 #
