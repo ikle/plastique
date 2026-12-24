@@ -6,7 +6,7 @@
 # SPDX-License-Identifier: BSD-2-Clause
 #
 
-package Atmel::F1500::MCM;
+package Atmel::F1500::MCP;
 
 use strict;
 use warnings;
@@ -16,12 +16,12 @@ require Exporter;
 our @ISA = qw (Exporter);
 
 our @EXPORT = qw (
-	mcm_read_jed
-	mcm_alloc
-	mcm_load
-	mcm_save
-	mcm_report
-	mcm_update
+	mcp_read_jed
+	mcp_alloc
+	mcp_load
+	mcp_save
+	mcp_report
+	mcp_update
 );
 
 use CVS::Table;
@@ -32,7 +32,7 @@ use CVS::Table;
 # Returns a mapping from a LAB name to a mapping from switch pair name to
 # the address in JEDEC file
 #
-sub mcm_read_jed ($) {
+sub mcp_read_jed ($) {
 	my ($path) = @_;
 	my %data;
 
@@ -51,7 +51,7 @@ sub mcm_read_jed ($) {
 # Creates a table of `cols' columns and `rows' rows filled with the
 # default value (hyphen -- unknown position).
 #
-sub mcm_alloc ($$) {
+sub mcp_alloc ($$) {
 	my ($cols, $rows) = @_;
 
 	return table_alloc ($cols, $rows, '-');
@@ -61,7 +61,7 @@ sub mcm_alloc ($$) {
 # Loads MC position map from the specified CSV file. If the file cannot be
 # opened, returns an empty map.
 #
-sub mcm_load ($$$) {
+sub mcp_load ($$$) {
 	my ($cols, $rows, $path) = @_;
 
 	return table_load ($cols, $rows, $path, '-');
@@ -70,7 +70,7 @@ sub mcm_load ($$$) {
 #
 # Saves the MC position map to the specified file.
 #
-sub mcm_save ($$) {
+sub mcp_save ($$) {
 	my ($table, $path) = @_;
 
 	return table_save ($table, $path);
@@ -80,7 +80,7 @@ sub mcm_save ($$) {
 # Generates and prints a report of the known MC position map and its
 # coverage.
 #
-sub mcm_report ($;$$) {
+sub mcp_report ($;$$) {
 	my ($table, $prefix, $suffix) = @_;
 
 	return table_report ($table, '-', $prefix, $suffix);
@@ -89,7 +89,7 @@ sub mcm_report ($;$$) {
 #
 # Updates MC position mapping
 #
-sub mcm_update ($$) {
+sub mcp_update ($$) {
 	my ($table, $jed) = @_;
 	my $rows = scalar @{$table};
 	my $cols = scalar @{$table->[0]};

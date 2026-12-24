@@ -31,27 +31,27 @@ CVS::Table methods. The `default` value is taken to be “-”, and the `name` i
 taken to be “MC Config”. In all other respects, they behave like the
 corresponding methods from the CVS::Table module.
 
-## Atmel::F1500::MCM — Macro Cell Position Mapping
+## Atmel::F1500::MCP — Macro Cell Position Mapping
 
 Device configuration helper (fuse position reader):
 
-    mcm_read_jed ($path) → \%data
+    mcp_read_jed ($path) → \%data
 
-* `mcm_read_jed` — Reads MC position mapping. Returns a mapping from a LAB
+* `mcp_read_jed` — Reads MC position mapping. Returns a mapping from a LAB
   name to a mapping from switch pair name to the address in JEDEC file.
 
 Macro Cell Position Mapping table helpers:
 
-    mcm_alloc ($cols, $rows)
-    mcm_load  ($cols, $rows, $path)
-    mcm_save  ($table, $path)
+    mcp_alloc ($cols, $rows)
+    mcp_load  ($cols, $rows, $path)
+    mcp_save  ($table, $path)
     
-    mcm_report ($table; $prefix, $suffix)
+    mcp_report ($table; $prefix, $suffix)
     
-    mcm_update ($table, $jed)
+    mcp_update ($table, $jed)
 
 This set of helper methods consists of thin wrappers around the corresponding
-CVS::Table methods. The `default` value is taken to be “-”. The `mcm_update`
+CVS::Table methods. The `default` value is taken to be “-”. The `mcp_update`
 updates MC position mapping from data found in JED file. In all other
 respects, they behave like the corresponding methods from the CVS::Table
 module.
