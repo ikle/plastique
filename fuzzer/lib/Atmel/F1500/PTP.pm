@@ -6,7 +6,7 @@
 # SPDX-License-Identifier: BSD-2-Clause
 #
 
-package Atmel::F1500::PTM;
+package Atmel::F1500::PTP;
 
 use strict;
 use warnings;
@@ -16,12 +16,12 @@ require Exporter;
 our @ISA = qw (Exporter);
 
 our @EXPORT = qw (
-	ptm_read_jed
-	ptm_alloc
-	ptm_load
-	ptm_save
-	ptm_report
-	ptm_update
+	ptp_read_jed
+	ptp_alloc
+	ptp_load
+	ptp_save
+	ptp_report
+	ptp_update
 );
 
 use CVS::Table;
@@ -32,7 +32,7 @@ use CVS::Table;
 # Returns a mapping from a MC number to a mapping from PT number to the
 # address in JEDEC file
 #
-sub ptm_read_jed ($) {
+sub ptp_read_jed ($) {
 	my ($path) = @_;
 	my %data;
 
@@ -67,7 +67,7 @@ sub ptm_read_jed ($) {
 # Creates a table of `cols' columns and `rows' rows filled with the
 # default value (hyphen -- unknown position).
 #
-sub ptm_alloc ($$) {
+sub ptp_alloc ($$) {
 	my ($cols, $rows) = @_;
 
 	return table_alloc ($cols, $rows, '-');
@@ -77,7 +77,7 @@ sub ptm_alloc ($$) {
 # Loads PT position map from the specified CSV file. If the file cannot be
 # opened, returns an empty map.
 #
-sub ptm_load ($$$) {
+sub ptp_load ($$$) {
 	my ($cols, $rows, $path) = @_;
 
 	return table_load ($cols, $rows, $path, '-');
@@ -86,7 +86,7 @@ sub ptm_load ($$$) {
 #
 # Saves the PT position map to the specified file.
 #
-sub ptm_save ($$) {
+sub ptp_save ($$) {
 	my ($table, $path) = @_;
 
 	return table_save ($table, $path);
@@ -96,7 +96,7 @@ sub ptm_save ($$) {
 # Generates and prints a report of the known PT position map and its
 # coverage.
 #
-sub ptm_report ($;$$) {
+sub ptp_report ($;$$) {
 	my ($table, $prefix, $suffix) = @_;
 
 	return table_report ($table, '-', $prefix, $suffix);
@@ -105,7 +105,7 @@ sub ptm_report ($;$$) {
 #
 # Updates PT position mapping
 #
-sub ptm_update ($$) {
+sub ptp_update ($$) {
 	my ($table, $jed) = @_;
 	my $rows = scalar @{$table};
 	my $cols = scalar @{$table->[0]};

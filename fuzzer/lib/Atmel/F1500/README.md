@@ -131,27 +131,27 @@ CVS::Row methods. The `default` value is taken to be “-”. The `ptc_update`
 updates PT mapping from data found in JED file. In all other respects, they
 behave like the corresponding methods from the CVS::Row module.
 
-## Atmel::F1500::PTM — Product Term Position Mapping
+## Atmel::F1500::PTP — Product Term Position Mapping
 
 Device configuration helper (fuse position reader):
 
-    ptm_read_jed ($path) → \%data
+    ptp_read_jed ($path) → \%data
 
-* `ptm_read_jed` — Reads PT position mapping. Returns a mapping from a MC
+* `ptp_read_jed` — Reads PT position mapping. Returns a mapping from a MC
   number to a mapping from PT number to the address in JEDEC file.
 
 Product Term Position Mapping table helpers:
 
-    ptm_alloc ($cols, $rows)
-    ptm_load  ($cols, $rows, $path)
-    ptm_save  ($table, $path)
+    ptp_alloc ($cols, $rows)
+    ptp_load  ($cols, $rows, $path)
+    ptp_save  ($table, $path)
     
-    ptm_report ($table; $prefix, $suffix)
+    ptp_report ($table; $prefix, $suffix)
     
-    ptm_update ($table, $jed)
+    ptp_update ($table, $jed)
 
 This set of helper methods consists of thin wrappers around the corresponding
-CVS::Table methods. The `default` value is taken to be “-”. The `ptm_update`
+CVS::Table methods. The `default` value is taken to be “-”. The `ptp_update`
 updates PT position mapping from data found in JED file. In all other
 respects, they behave like the corresponding methods from the CVS::Table
 module.

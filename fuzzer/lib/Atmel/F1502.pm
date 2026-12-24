@@ -22,7 +22,7 @@ use Atmel::F1500::OEC;
 use Atmel::F1500::OEP;
 use Atmel::F1500::PIM;
 use Atmel::F1500::PTC;
-use Atmel::F1500::PTM;
+use Atmel::F1500::PTP;
 use Atmel::F1500::Tools;
 use Atmel::F1500::UIM;
 
@@ -44,7 +44,7 @@ sub f1502_alloc () {
 
 	$o{'pim'} = pim_alloc (2, 40);
 	$o{'mcp'} = mcp_alloc (12, 2);
-	$o{'ptm'} = ptm_alloc (5, 32);
+	$o{'ptp'} = ptp_alloc (5, 32);
 	$o{'oep'} = oep_alloc (6);
 
 	$o{'oec'} = oec_alloc (5, 6);
@@ -60,7 +60,7 @@ sub f1502_load ($) {
 	my %o;
 
 	$o{'pim'} = pim_load (2, 40, "$db/atmel/f1502/pim");
-	$o{'ptm'} = ptm_load (5, 32, "$db/atmel/f1502/ptm");
+	$o{'ptp'} = ptp_load (5, 32, "$db/atmel/f1502/ptp");
 	$o{'mcp'} = mcp_load (12, 2, "$db/atmel/f1502/mcp");
 	$o{'oep'} = oep_load (6,     "$db/atmel/f1502/oep");
 
@@ -76,7 +76,7 @@ sub f1502_save ($$) {
 	my ($o, $db) = @_;
 
 	pim_save ($o->{'pim'}, "$db/atmel/f1502/pim");
-	ptm_save ($o->{'ptm'}, "$db/atmel/f1502/ptm");
+	ptp_save ($o->{'ptp'}, "$db/atmel/f1502/ptp");
 	mcp_save ($o->{'mcp'}, "$db/atmel/f1502/mcp");
 	oep_save ($o->{'oep'}, "$db/atmel/f1502/oep");
 
@@ -90,7 +90,7 @@ sub f1502_report ($) {
 	my ($o) = @_;
 
 	pim_report ($o->{'pim'}, "# UIM Position Mapping\n\n", "\n");
-	ptm_report ($o->{'ptm'}, "# PT Position Mapping\n\n", "\n");
+	ptp_report ($o->{'ptp'}, "# PT Position Mapping\n\n", "\n");
 	mcp_report ($o->{'mcp'}, "# MC Position Mapping\n\n", "\n");
 	oep_report ($o->{'oep'}, "# GOE Position Mapping\n\n", "\n");
 
@@ -104,7 +104,7 @@ sub f1502_update ($$) {
 	my ($o, $path) = @_;
 
 	pim_update ($o->{'pim'},        pim_read_jed (       $path));
-	ptm_update ($o->{'ptm'},        ptm_read_jed (       $path));
+	ptp_update ($o->{'ptp'},        ptp_read_jed (       $path));
 	mcp_update ($o->{'mcp'},        mcp_read_jed (       $path));
 	oep_update ($o->{'oep'},        oep_read_jed (       $path));
 
