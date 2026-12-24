@@ -2,7 +2,7 @@
 #
 # Fuzzer script to detect Atmel ATF1502 MC XOR configuration
 #
-# Copyright (c) 2025 Alexei A. Smekalkine <ikle@ikle.ru>
+# Copyright (c) 2025-2026 Alexei A. Smekalkine <ikle@ikle.ru>
 #
 # SPDX-License-Identifier: BSD-2-Clause
 #
@@ -22,6 +22,7 @@ my %conf_neg = (
 	'name'	=> 'NEG_',		# prefix name of source bits	(req)
 	'lab'	=> 'A',			# LAB name to test
 
+	'props'	=> ['XOR_Synthesis on', 'logic_doubling on'],
 	'pins'	=> 'C44',
 	'base'	=> ['[P1..P16].le = GCK2;', '[P1..P16].ar = GCLR;'],
 	'on'	=> ['P{n}.l = !(P{m} & OE1);'],
@@ -41,6 +42,7 @@ my %conf_xor = (
 	'name'	=> 'PM1_',		# prefix name of source bits	(req)
 	'lab'	=> 'A',			# LAB name to test
 
+	'props'	=> ['XOR_Synthesis on', 'logic_doubling on'],
 	'pins'	=> 'C44',
 	'base'	=> ['[P1..P16].le = GCK2;', '[P1..P16].ar = GCLR;'],
 	'on'	=> ['P{n}.l = (P{m} & OE1) $ GCK1;'],
@@ -61,6 +63,7 @@ my %conf_tff = (
 	'name'	=> 'TFF_',		# prefix name of source bits	(req)
 	'lab'	=> 'A',			# LAB name to test
 
+	'props'	=> ['XOR_Synthesis on', 'logic_doubling on'],
 	'pins'	=> 'C44',
 	'on'	=> ['P{n}.t  = OE1;', 'P{n}.ck = GCK2;'],
 	'off'	=> ['P{n}.d  = OE1;', 'P{n}.ck = GCK2;'],
