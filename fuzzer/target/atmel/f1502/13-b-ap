@@ -22,6 +22,7 @@ my %conf = (
 	'name'	=> 'PAP_',		# prefix name of source bits	(req)
 	'lab'	=> 'B',			# LAB name to test
 
+	'props'	=> ['logic_doubling on'],
 	'pins'	=> 'C44',
 	'base'	=> ['[P17..P32].l  = [P1..P16];',
 		    '[P17..P32].le = GCK2;',
