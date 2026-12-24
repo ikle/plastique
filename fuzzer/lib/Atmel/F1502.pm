@@ -16,11 +16,11 @@ require Exporter;
 our @ISA = qw (Exporter);
 
 use Atmel::F1500::Fuzzer;
+use Atmel::F1500::IMP;
 use Atmel::F1500::MCC;
 use Atmel::F1500::MCP;
 use Atmel::F1500::OEC;
 use Atmel::F1500::OEP;
-use Atmel::F1500::PIM;
 use Atmel::F1500::PTC;
 use Atmel::F1500::PTP;
 use Atmel::F1500::Tools;
@@ -42,7 +42,7 @@ our @EXPORT = qw (
 sub f1502_alloc () {
 	my %o;
 
-	$o{'pim'} = pim_alloc (2, 40);
+	$o{'imp'} = imp_alloc (2, 40);
 	$o{'mcp'} = mcp_alloc (12, 2);
 	$o{'oep'} = oep_alloc (6);
 	$o{'ptp'} = ptp_alloc (5, 32);
@@ -59,7 +59,7 @@ sub f1502_load ($) {
 	my ($db) = @_;
 	my %o;
 
-	$o{'pim'} = pim_load (2, 40, "$db/atmel/f1502/pim");
+	$o{'imp'} = imp_load (2, 40, "$db/atmel/f1502/imp");
 	$o{'mcp'} = mcp_load (12, 2, "$db/atmel/f1502/mcp");
 	$o{'oep'} = oep_load (6,     "$db/atmel/f1502/oep");
 	$o{'ptp'} = ptp_load (5, 32, "$db/atmel/f1502/ptp");
@@ -75,7 +75,7 @@ sub f1502_load ($) {
 sub f1502_save ($$) {
 	my ($o, $db) = @_;
 
-	pim_save ($o->{'pim'}, "$db/atmel/f1502/pim");
+	imp_save ($o->{'imp'}, "$db/atmel/f1502/imp");
 	mcp_save ($o->{'mcp'}, "$db/atmel/f1502/mcp");
 	oep_save ($o->{'oep'}, "$db/atmel/f1502/oep");
 	ptp_save ($o->{'ptp'}, "$db/atmel/f1502/ptp");
@@ -89,7 +89,7 @@ sub f1502_save ($$) {
 sub f1502_report ($) {
 	my ($o) = @_;
 
-	pim_report ($o->{'pim'}, "# UIM Position Mapping\n\n", "\n");
+	imp_report ($o->{'imp'}, "# UIM Position Mapping\n\n", "\n");
 	mcp_report ($o->{'mcp'}, "# MC Position Mapping\n\n", "\n");
 	oep_report ($o->{'oep'}, "# GOE Position Mapping\n\n", "\n");
 	ptp_report ($o->{'ptp'}, "# PT Position Mapping\n\n", "\n");
@@ -103,7 +103,7 @@ sub f1502_report ($) {
 sub f1502_update ($$) {
 	my ($o, $path) = @_;
 
-	pim_update ($o->{'pim'},        pim_read_jed (       $path));
+	imp_update ($o->{'imp'},        imp_read_jed (       $path));
 	mcp_update ($o->{'mcp'},        mcp_read_jed (       $path));
 	oep_update ($o->{'oep'},        oep_read_jed (       $path));
 	ptp_update ($o->{'ptp'},        ptp_read_jed (       $path));

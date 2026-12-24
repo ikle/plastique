@@ -1,12 +1,12 @@
 #
-# UIM Position Mapping for Atmel ATF1500 family
+# Interconnect Matrix Position Mapping for Atmel ATF1500 family
 #
 # Copyright (c) 2025 Alexei A. Smekalkine <ikle@ikle.ru>
 #
 # SPDX-License-Identifier: BSD-2-Clause
 #
 
-package Atmel::F1500::PIM;
+package Atmel::F1500::IMP;
 
 use strict;
 use warnings;
@@ -16,12 +16,12 @@ require Exporter;
 our @ISA = qw (Exporter);
 
 our @EXPORT = qw (
-	pim_read_jed
-	pim_alloc
-	pim_load
-	pim_save
-	pim_report
-	pim_update
+	imp_read_jed
+	imp_alloc
+	imp_load
+	imp_save
+	imp_report
+	imp_update
 );
 
 use CVS::Table;
@@ -32,7 +32,7 @@ use CVS::Table;
 # Returns a mapping from a LAB name to a mapping from mux number to the
 # address in JEDEC file
 #
-sub pim_read_jed ($) {
+sub imp_read_jed ($) {
 	my ($path) = @_;
 	my %data;
 
@@ -55,7 +55,7 @@ sub pim_read_jed ($) {
 # Creates a table of `cols' columns and `rows' rows filled with the
 # default value (hyphen -- unknown position).
 #
-sub pim_alloc ($$) {
+sub imp_alloc ($$) {
 	my ($cols, $rows) = @_;
 
 	return table_alloc ($cols, $rows, '-');
@@ -65,7 +65,7 @@ sub pim_alloc ($$) {
 # Loads UIM position map from the specified CSV file. If the file cannot be
 # opened, returns an empty map.
 #
-sub pim_load ($$$) {
+sub imp_load ($$$) {
 	my ($cols, $rows, $path) = @_;
 
 	return table_load ($cols, $rows, $path, '-');
@@ -74,7 +74,7 @@ sub pim_load ($$$) {
 #
 # Saves the UIM position map to the specified file.
 #
-sub pim_save ($$) {
+sub imp_save ($$) {
 	my ($table, $path) = @_;
 
 	return table_save ($table, $path);
@@ -84,7 +84,7 @@ sub pim_save ($$) {
 # Generates and prints a report of the known UIM position map and its
 # coverage.
 #
-sub pim_report ($;$$) {
+sub imp_report ($;$$) {
 	my ($table, $prefix, $suffix) = @_;
 
 	return table_report ($table, '-', $prefix, $suffix);
@@ -93,7 +93,7 @@ sub pim_report ($;$$) {
 #
 # Updates UIM position mapping
 #
-sub pim_update ($$) {
+sub imp_update ($$) {
 	my ($table, $jed) = @_;
 	my $rows = scalar @{$table};
 	my $cols = scalar @{$table->[0]};
