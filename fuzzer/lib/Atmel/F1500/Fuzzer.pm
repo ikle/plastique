@@ -59,6 +59,14 @@ sub make_base ($) {
 
 	open my $test, '>>', "$path.pld" or die "E: Cannot open $path.pld file\n";
 
+	if (defined $o->{props}) {
+		print $test "\n";
+
+		for my $prop (@{$o->{props}}) {
+			print $test "Property Atmel {$prop};\n";
+		}
+	}
+
 	return $test;
 }
 
