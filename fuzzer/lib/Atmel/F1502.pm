@@ -156,14 +156,14 @@ sub f1502_pins_expand ($) {
 sub f1502_mcc_search ($$) {
 	my ($o, $c) = @_;
 
-	$c->{cb}    = \&make_mcc_sample unless defined $o->{cb};
+	$c->{cb}    = \&make_mcc_sample unless defined $c->{cb};
 	$c->{cols}  = 12;
 	$c->{rows}  = 32;
-	$c->{count} = 16 unless defined $o->{count};
-	$c->{order} = 5  unless defined $o->{order};
+	$c->{count} = 16 unless defined $c->{count};
+	$c->{order} = 5  unless defined $c->{order};
 
-	$c->{path}  = 'work/test'   unless defined $o->{path};
-	$c->{dev}   = 'P1502C44'    unless defined $o->{dev};
+	$c->{path}  = 'work/test'   unless defined $c->{path};
+	$c->{dev}   = 'P1502C44'    unless defined $c->{dev};
 	$c->{conf}  = $o;
 
 	f1502_pins_expand ($c);
