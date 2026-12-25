@@ -36,7 +36,6 @@ use MAP::Fuzzer;
 sub get_head ($) {
 	my ($o) = @_;
 
-	return $o->{head}    if defined $o->{head};
 	return "$0-base.pld" if -e "$0-base.pld";
 
 	my $D = dirname ($0);
@@ -108,7 +107,6 @@ sub make_opt_sample ($$$) {
 #
 # my %conf = (
 #	'path'	=> 'work/test',		# test files prefix
-#	'head'	=> "$0-base.pld",	# PLD file base part
 #	'dev'	=> 'P1502C44',		# target device for fitter
 #	'opt'	=> 'output_fast',	# fitter option
 #	'lab'	=> 'A',			# LAB name to test
