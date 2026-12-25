@@ -22,7 +22,12 @@ our @EXPORT = qw (
 use CVS::Table;
 
 #
-# Generate sample vector
+# Generate sample vectors
+#
+# pos = [i from [0..count) where bit (i, index)]
+# neg = [0..count) \ pos				-- pos set complement
+#
+# swap pos and neg if invert
 #
 sub make_bit_vector ($$$) {
 	my ($count, $index, $invert) = @_;
