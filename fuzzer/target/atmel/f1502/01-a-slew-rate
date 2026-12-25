@@ -2,7 +2,7 @@
 #
 # Fuzzer script to detect Atmel ATF1502 Slew Rate configuration
 #
-# Copyright (c) 2025 Alexei A. Smekalkine <ikle@ikle.ru>
+# Copyright (c) 2025-2026 Alexei A. Smekalkine <ikle@ikle.ru>
 #
 # SPDX-License-Identifier: BSD-2-Clause
 #
@@ -29,7 +29,8 @@ my %conf = (
 	'lab'	=> 'A',			# LAB name to test
 );
 
-my $o   = f1502_load ('db');
+my $o = f1502_load ('db');
+
 my $mcc = make_bit_map (\%conf);
 
 mcc_update ($o->{'mcc'}, $mcc) if defined $mcc;
