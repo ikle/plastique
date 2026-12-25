@@ -50,12 +50,12 @@ sub make_bit_vector ($$$) {
 #
 sub make_bit_samples ($$) {
 	my ($o, $invert) = @_;
-	my $count = $o->{count};
-	my $order = $o->{order};
-	my $cb    = $o->{cb};
 	my $cols  = $o->{cols};
 	my $rows  = $o->{rows};
 	my $conf  = table_alloc ($cols, $rows, 0);
+	my $count = $o->{count};
+	my $order = $o->{order};
+	my $cb    = $o->{cb};
 
 	for (my $i = 0; $i < $order; ++$i) {
 		my ($pos, $neg) = make_bit_vector ($count, $i, $invert);
