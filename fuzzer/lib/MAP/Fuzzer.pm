@@ -65,7 +65,7 @@ sub make_bit_samples ($$) {
 
 		for (my $col = 0; $col < $cols; ++$col) {
 			for (my $row = 0; $row < $rows; ++$row) {
-				$conf->[$row][$col] += $st->[$row][$col] << $i;
+				$conf->[$row][$col] |= $st->[$row][$col] << $i;
 			}
 		}
 	}
