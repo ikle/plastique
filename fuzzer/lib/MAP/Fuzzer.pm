@@ -1,7 +1,7 @@
 #
-# MAP Fuzzer
+# Generic MAP Fuzzer
 #
-# Copyright (c) 2025 Alexei A. Smekalkine <ikle@ikle.ru>
+# Copyright (c) 2025-2026 Alexei A. Smekalkine <ikle@ikle.ru>
 #
 # SPDX-License-Identifier: BSD-2-Clause
 #
