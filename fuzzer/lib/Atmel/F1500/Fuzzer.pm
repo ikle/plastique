@@ -67,6 +67,18 @@ sub make_base ($) {
 		}
 	}
 
+	if (defined $o->{pins}) {
+		print $test "\n/* pin mapping */\n\n";
+
+		print $test "$_\n" for @{$o->{pins}};
+	}
+
+	if (defined $o->{base}) {
+		print $test "\n/* base expressions */\n\n";
+
+		print $test "$_\n" for @{$o->{base}};
+	}
+
 	return $test;
 }
 
@@ -84,18 +96,6 @@ sub make_opt_sample ($$$) {
 
 	my $test  = make_base ($o);
 	my $base  = (ord ($lab) - ord ('A')) * $count + 1;
-
-	if (defined $o->{pins}) {
-		print $test "\n/* pin mapping */\n\n";
-
-		print $test "$_\n" for @{$o->{pins}};
-	}
-
-	if (defined $o->{base}) {
-		print $test "\n/* base expressions */\n\n";
-
-		print $test "$_\n" for @{$o->{base}};
-	}
 
 	my @a = map { 'P' . ($base + $_) } grep { $_ >= $start } @{$pos};
 
@@ -137,18 +137,6 @@ sub make_test_sample ($$$) {
 	my $lab  = $o->{lab};
 
 	my $test = make_base ($o);
-
-	if (defined $o->{pins}) {
-		print $test "\n/* pin mapping */\n\n";
-
-		print $test "$_\n" for @{$o->{pins}};
-	}
-
-	if (defined $o->{base}) {
-		print $test "\n/* base expressions */\n\n";
-
-		print $test "$_\n" for @{$o->{base}};
-	}
 
 	my $li = ord ($lab) - ord ('A');
 	my $ns = $li * 16 + 1;
