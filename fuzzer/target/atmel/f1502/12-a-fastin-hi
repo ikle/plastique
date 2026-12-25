@@ -14,8 +14,6 @@ use Atmel::F1500::Fuzzer;
 use Atmel::F1500::MCC;
 use Atmel::F1502;
 
-my $o = f1502_load ('db');
-
 #
 # Bit at column 5, middle, active-high	-- PD = FI
 # Bit at column 8, middle, active-low	-- !FI
@@ -29,6 +27,8 @@ my %conf = (
 	'opt'	=> 'fast_inlatch',	# fitter option
 	'lab'	=> 'A',			# LAB name to test
 );
+
+my $o = f1502_load ('db');
 
 my $mcc = f1502_mcc_search ($o, \%conf);
 
