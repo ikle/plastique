@@ -57,7 +57,7 @@ sub make_base ($) {
 	mkpath (dirname ($path));
 	copy ($head, "$path.pld") or die "E: Cannot copy $head to $path.pld\n";
 
-	open my $test, '>>', "$path.pld" or die "E: Cannot open $path.pld file\n";
+	open my $test, '>>', "$path.pld" or die "E: Cannot open $path.pld\n";
 
 	if (defined $o->{props}) {
 		print $test "\n";
