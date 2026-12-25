@@ -24,6 +24,12 @@ my %conf = (
 	'name'	=> 'FI_',		# prefix name of source bits	(req)
 	'count'	=> 8,			# number of source bits		(req)
 
+	'pins'	=> 'C44-fb',
+	'base'	=> ['[F1..F8].d  = [P1..P8];',
+		    '[F1..F8].ck = GCK2;',
+		    '[P17..P24].d  = [P17..P24] & [F1..F8];',
+		    '[P17..P24].ck = GCK2;'],
+
 	'opt'	=> 'fast_inlatch',	# fitter option
 	'lab'	=> 'A',			# LAB name to test
 );
