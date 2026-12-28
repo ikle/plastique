@@ -1,7 +1,7 @@
 #
 # Product Term Configuration Mapping for Atmel ATF1500 family
 #
-# Copyright (c) 2025 Alexei A. Smekalkine <ikle@ikle.ru>
+# Copyright (c) 2025-2026 Alexei A. Smekalkine <ikle@ikle.ru>
 #
 # SPDX-License-Identifier: BSD-2-Clause
 #
@@ -17,12 +17,15 @@ our @ISA = qw (Exporter);
 
 our @EXPORT = qw (
 	ptc_read_jed
+	ptc_read_conf
 	ptc_alloc
 	ptc_load
 	ptc_save
 	ptc_report
 	ptc_update
 );
+
+use CVS::Row;
 
 #
 # Reads PTs configuration
@@ -57,6 +60,25 @@ sub ptc_read_jed ($) {
 	}
 
 	return \%data;
+}
+
+#
+# Reads a single PT configuration table (PT fuses)
+#
+sub ptc_read_conf ($$$$) {
+	my ($cols, $path, $mc, $pt) = @_;
+
+	my $conf = row_alloc ($cols, 1);  # todo: get default from jed
+	my $jed  = ptc_read_jed ($path);
+
+	return $conf unless defined $jed->{$mc};
+	return $conf unless defined $jed->{$mc}{$pt};
+
+	my @row = split (//, $jed->{$mc}{$pt});
+
+	die "E: Wrong size of MC $mc PT Config\n" unless scalar @row == $cols;
+
+	return \@row;
 }
 
 #

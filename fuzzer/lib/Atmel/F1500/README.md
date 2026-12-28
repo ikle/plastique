@@ -165,10 +165,13 @@ module.
 Device configuration helper (fuse reader):
 
     ptc_read_jed ($path) → \%data
+    ptc_read_conf ($cols, $path, $mc, $pt) → \@row
 
 * `ptc_read_jed` — Reads PTs configuration. Returns a mapping from a MC
   number to a mapping from PT number to the string of configuration bits read
   from the suplied JEDEC file.
+
+* `ptc_read_conf` — Reads a single PT configuration table (PT fuses).
 
 Product Term Configuration Mapping single-row table helpers:
 
