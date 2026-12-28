@@ -43,6 +43,18 @@ sub f1500_compile ($) {
 }
 
 #
+# Substitue MC number in expressions
+#
+sub f1500_map_mc ($$) {
+	my ($o, $list) = @_;
+	my $m = $o->{mc} // 1;		# MC number, by default MC1
+	my $n = (($m - 1) ^ 1) + 1;	# MC sibling number
+	my %v = ( m => $m, n => $n );	# variables to substitute
+
+	return map { s/\{([mn])\}/$v{$1}/gr } @$list;  # v5.14 for /r
+}
+
+#
 # Get PLD Header
 #
 sub get_head ($) {
@@ -99,7 +111,7 @@ sub make_base ($) {
 	if (defined $o->{test}) {
 		print $test "\n/* test expressions */\n\n";
 
-		print $test "$_\n" for @{$o->{test}};
+		print $test "$_\n" for f1500_map_mc ($o, $o->{test});
 	}
 
 	return $test;
