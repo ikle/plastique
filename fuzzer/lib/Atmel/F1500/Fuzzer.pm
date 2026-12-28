@@ -78,6 +78,18 @@ sub make_base ($) {
 		print $test "$_\n" for @{$o->{base}};
 	}
 
+	if (defined $o->{defs}) {
+		print $test "\n/* test definitions */\n\n";
+
+		print $test "$_\n" for @{$o->{defs}};
+	}
+
+	if (defined $o->{test}) {
+		print $test "\n/* test expressions */\n\n";
+
+		print $test "$_\n" for @{$o->{test}};
+	}
+
 	return $test;
 }
 
