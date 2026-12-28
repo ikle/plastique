@@ -181,12 +181,13 @@ Product Term Configuration Mapping single-row table helpers:
     
     ptc_report ($row; $prefix, $suffix)
     
-    ptc_update ($row, $jed)
+    ptc_update ($row, $other)
 
 This set of helper methods consists of thin wrappers around the corresponding
 CVS::Row methods. The `default` value is taken to be “-”. The `ptc_update`
-updates PT mapping from data found in JED file. In all other respects, they
-behave like the corresponding methods from the CVS::Row module.
+updates PT mapping from another PTC row (possibly incomplete). In all other
+respects, they behave like the corresponding methods from the CVS::Row
+module.
 
 ## Atmel::F1500::PTP — Product Term Position Mapping
 
