@@ -16,6 +16,7 @@ require Exporter;
 our @ISA = qw (Exporter);
 
 our @EXPORT = qw (
+	f1500_compile
 	make_base
 	make_bit_map
 	pin_opt_sample
@@ -29,6 +30,17 @@ use File::Path		qw (mkpath);
 use Atmel::F1500::MCC;
 use Atmel::F1500::Tools;
 use MAP::Fuzzer;
+
+#
+# Compile PLD source without optimization
+#
+# Depends: `path` and `dev` config fields MUST be set
+#
+sub f1500_compile ($) {
+	my ($o) = @_;
+
+	return compile ($o->{path}, $o->{dev}, '-strategy', 'Optimize', 'off');
+}
 
 #
 # Get PLD Header
@@ -186,7 +198,7 @@ sub make_test_sample ($$$) {
 		}
 	}
 
-	return undef unless compile ($path, $dev, '-strategy', 'Optimize', 'off');
+	return undef unless f1500_compile ($o);
 	return mcc_read_conf ($cols, $rows, $path, $lab);
 }
 
