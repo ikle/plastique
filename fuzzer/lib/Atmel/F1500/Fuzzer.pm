@@ -40,6 +40,9 @@ sub f1500_prepare ($) {
 	my ($o) = @_;
 
 	$o->{path} = 'work/test' unless defined $o->{path};
+
+	$o->{lab} = chr (ord ('A') + (($o->{mc} - 1) >> 4))
+	if (not defined $o->{lab} and defined $o->{mc});
 }
 
 #
