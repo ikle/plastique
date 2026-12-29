@@ -18,6 +18,7 @@ our @ISA = qw (Exporter);
 our @EXPORT = qw (
 	f1500_prepare
 	f1500_compile
+	f1500_build
 	make_base
 	make_bit_map
 	pin_opt_sample
@@ -125,6 +126,16 @@ sub make_base ($) {
 	}
 
 	return $test;
+}
+
+#
+# Make PLD sample code and compile it
+#
+sub f1500_build ($) {
+	my ($o) = @_;
+	my $test = make_base ($o);
+
+	return (close ($test) and f1500_compile ($o));
 }
 
 #
