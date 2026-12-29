@@ -36,6 +36,8 @@ our @EXPORT = qw (
 	f1502_save
 	f1502_report
 	f1502_update
+
+	f1502_prepare
 	f1502_build
 
 	f1502_mcc_search
@@ -145,14 +147,21 @@ sub f1502_pins_expand ($) {
 	$c->{pins} = \@C44_fb	if $c->{pins} eq 'C44-fb';
 }
 
-sub f1502_build ($) {
+sub f1502_prepare ($) {
 	my ($o) = @_;
 
-	$o->{path} = 'work/test' unless defined $o->{path};
+	f1500_prepare ($o);
+
 	$o->{dev}  = 'P1502C44'  unless defined $o->{dev};
 	$o->{pins} = 'C44-fb'    unless defined $o->{pins};
 
 	f1502_pins_expand ($o);
+}
+
+sub f1502_build ($) {
+	my ($o) = @_;
+
+	f1502_prepare ($o);
 
 	my $test = make_base ($o);
 

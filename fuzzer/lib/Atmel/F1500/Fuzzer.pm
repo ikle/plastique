@@ -16,6 +16,7 @@ require Exporter;
 our @ISA = qw (Exporter);
 
 our @EXPORT = qw (
+	f1500_prepare
 	f1500_compile
 	make_base
 	make_bit_map
@@ -30,6 +31,15 @@ use File::Path		qw (mkpath);
 use Atmel::F1500::MCC;
 use Atmel::F1500::Tools;
 use MAP::Fuzzer;
+
+#
+# Set up config object defaults
+#
+sub f1500_prepare ($) {
+	my ($o) = @_;
+
+	$o->{path} = 'work/test' unless defined $o->{path};
+}
 
 #
 # Compile PLD source without optimization
