@@ -38,7 +38,6 @@ our @EXPORT = qw (
 	f1502_update
 
 	f1502_prepare
-	f1502_build
 
 	f1502_mcc_search
 );
@@ -156,16 +155,6 @@ sub f1502_prepare ($) {
 	$o->{pins} = 'C44-fb'    unless defined $o->{pins};
 
 	f1502_pins_expand ($o);
-}
-
-sub f1502_build ($) {
-	my ($o) = @_;
-
-	f1502_prepare ($o);
-
-	my $test = make_base ($o);
-
-	return (close ($test) and f1500_compile ($o));
 }
 
 sub make_mcc_sample ($$$) {
