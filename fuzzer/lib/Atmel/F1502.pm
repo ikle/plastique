@@ -113,30 +113,6 @@ sub f1502_update ($$) {
 	imc_update ($o->{'imc'}, $path, imc_read_jed (5, 40, $path));
 }
 
-sub f1502_build ($) {
-	my ($o) = @_;
-
-	$o->{path} = 'work/test' unless defined $o->{path};
-	$o->{dev}  = 'P1502C44'  unless defined $o->{dev};
-	$o->{pins} = 'C44-fb'    unless defined $o->{pins};
-
-	f1502_pins_expand ($o);
-
-	my $test = make_base ($o);
-
-	return (close ($test) and f1500_compile ($o));
-}
-
-sub make_mcc_sample ($$$) {
-	my ($o, $pos, $neg) = @_;
-	my $mcc = make_test_sample ($o, $pos, $neg);
-
-	return undef unless defined $mcc;
-
-	f1502_update ($o->{conf}, $o->{path});
-	return $mcc;
-}
-
 my @C44 = (
 	'Property Atmel {JTAG off};',
 	"Pin [44, 43, 1, 2] = [OE1, GCK1, GCLR, GCK2];\t/* Input-only pins\t*/",
@@ -167,6 +143,30 @@ sub f1502_pins_expand ($) {
 	$c->{pins} = \@C44	if $c->{pins} eq 'C44';
 	$c->{pins} = \@C44_clk	if $c->{pins} eq 'C44-clock';
 	$c->{pins} = \@C44_fb	if $c->{pins} eq 'C44-fb';
+}
+
+sub f1502_build ($) {
+	my ($o) = @_;
+
+	$o->{path} = 'work/test' unless defined $o->{path};
+	$o->{dev}  = 'P1502C44'  unless defined $o->{dev};
+	$o->{pins} = 'C44-fb'    unless defined $o->{pins};
+
+	f1502_pins_expand ($o);
+
+	my $test = make_base ($o);
+
+	return (close ($test) and f1500_compile ($o));
+}
+
+sub make_mcc_sample ($$$) {
+	my ($o, $pos, $neg) = @_;
+	my $mcc = make_test_sample ($o, $pos, $neg);
+
+	return undef unless defined $mcc;
+
+	f1502_update ($o->{conf}, $o->{path});
+	return $mcc;
 }
 
 sub f1502_mcc_search ($$) {
