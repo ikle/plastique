@@ -40,7 +40,7 @@ sub make_sources ($$$) {
 
 sub make_sample ($$$$$$) {
 	my ($path, $base, $target, $index, $type, $invert) = @_;
-	my $src = make_sources ($base, $target, $type eq 'N' ? '!': '');
+	my $src = make_sources ($base, $target, $type eq '!N' ? '!': '');
 
 	mkpath (dirname ($path));
 	copy ("$0-base.pld", "$path.pld") or die "E: Cannot copy base\n";
@@ -129,10 +129,10 @@ sub ptc_update_one ($$$$) {
 	my ($o, $lab, $base, $target) = @_;
 	my $map;
 
-	$map = make_map ($path, $lab, $base, $target, 'P');
+	$map = make_map ($path, $lab, $base, $target, '!P');
 	ptc_update ($o->{'ptc'}, $map) if defined $map;
 
-	$map = make_map ($path, $lab, $base, $target, 'N');
+	$map = make_map ($path, $lab, $base, $target, '!N');
 	ptc_update ($o->{'ptc'}, $map) if defined $map;
 
 	f1502_update ($o, $path);
