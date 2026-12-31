@@ -1,0 +1,51 @@
+#!/usr/bin/perl -Ilib
+#
+# Fuzzer script to detect Atmel ATF1502 Product Term configuration
+#
+# Copyright (c) 2025-2026 Alexei A. Smekalkine <ikle@ikle.ru>
+#
+# SPDX-License-Identifier: BSD-2-Clause
+#
+
+use strict;
+use warnings;
+
+use Atmel::F1500::PTC;
+use Atmel::F1500::PTF;
+use Atmel::F1502;
+
+my $c = {
+	base => [
+		'[F1..F16].d = [P1..P16];',
+		'[F1..F16].ck = GCK1;'
+	],
+	defs => [
+		'[T0..T31] = [P1..P32];',
+		'[T32..T39] = [F1,F2,F5,F6,F9,F10,F13,F14];'
+#		'[T32..T39] = [F19,F20,F23,F24,F27,F28,F31,F32];'  # A-partial
+	],
+	test => [
+		'F{m}.d = [T0..T39] : &;',
+		'F{m}.ck = GCK1;'
+	],
+};
+
+sub f1502_pt1_search ($$$) {
+	my ($o, $c, $mc) = @_;
+
+	$c->{mc} = $mc;
+
+	f1502_prepare ($c);
+
+	my $ptc = f1500_pt1_search ($c);
+
+	ptc_update ($o->{'ptc'}, $ptc) if defined $ptc;
+}
+
+my $o = f1502_load ('db');
+
+f1502_pt1_search ($o, $c, $_) for 17..32;
+
+f1502_report ($o);
+f1502_save   ($o, 'db');
+
